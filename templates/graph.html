@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Graph{% endblock title %}
+
+{% block body %}
+<div class="container mt-4">
+    <h2 class="text-center mb-4">Generated Graphs</h2>
+
+    <div class="row">
+        {% for graph in graphs %}
+        <div class="col-md-6 col-lg-4 mb-4">
+            <div class="card shadow-sm border-0">
+                <img src="{% static graph %}" class="card-img-top img-fluid rounded" alt="Graph">
+                <div class="card-body text-center">
+                    <p class="card-text">{{ graph|slice:"-30:" }}</p> <!-- show last 30 chars of filename -->
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <p class="text-center text-muted">No graphs available.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock body %}

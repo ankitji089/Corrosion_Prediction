@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Contact{% endblock title %}
+
+{% block body %}
+<div class="container mt-5">
+  <h2 class="text-center mb-4">Contact Us</h2>
+  <form method="POST" action="/contact/">
+    {% csrf_token %}
+
+    <div class="mb-3">
+      <label for="fname" class="form-label">First Name</label>
+      <input type="text" class="form-control" id="fname" name="first_name" placeholder="Your name..">
+    </div>
+
+    <div class="mb-3">
+      <label for="lname" class="form-label">Last Name</label>
+      <input type="text" class="form-control" id="lname" name="last_name" placeholder="Your last name..">
+    </div>
+
+    <div class="mb-3">
+      <label for="phone" class="form-label">Phone Number</label>
+      <input 
+        type="tel" 
+        class="form-control" 
+        id="phone" 
+        name="phone" 
+        placeholder="Enter 10 digit phone number" 
+        pattern="[0-9]{10}" 
+        maxlength="10" 
+        required
+        oninvalid="this.setCustomValidity('Phone no should be only numbers and exactly 10 digits')" 
+        oninput="this.setCustomValidity('')"
+      >
+    </div>
+    <div class="mb-3">
+        <label for="Email" class="form-label">Email</label>
+        <input type="text" class="form-control" id="lname" name="email" placeholder="Enter Your Email">
+    </div>
+
+    <div class="mb-3">
+      <label for="subject" class="form-label">Subject</label>
+      <textarea class="form-control" id="subject" name="subject" rows="5" placeholder="Write something.."></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-primary w-100">Submit</button>
+
+  </form>
+</div>
+
+{% endblock body %}
+
+

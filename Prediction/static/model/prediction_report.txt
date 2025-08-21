@@ -1,0 +1,13 @@
+Corrosion Prediction Report
+===========================
+
+Total samples: 1827
+Time steps used: 10
+Model loss (MSE): 0.2531
+
+Prediction snapshot:
+Actual: 0.0073, Predicted: 0.0087
+Actual: 0.0108, Predicted: 0.0087
+Actual: 0.0074, Predicted: 0.0088
+Actual: 0.0110, Predicted: 0.0087
+Actual: 0.0085, Predicted: 0.0087
